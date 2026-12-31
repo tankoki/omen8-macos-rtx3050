@@ -129,7 +129,7 @@ class OmenEarlyXe : public IOService {
         auto gpu=OSDynamicCast(IOPCIDevice,p);
         if (!gpu || gpu->getBusNumber()!=1 || gpu->getDeviceNumber()!=0 ||
             gpu->getFunctionNumber()!=0) return true;
-        const UInt32 nv=0x10de,rtx=0x2520,vga=0x030000;
+        const UInt32 nv=0x10de,rtx=0x25a2,vga=0x030000,d3d=0x030200;
         if (!matchesData(p,"vendor-id",&nv,4) || !matchesData(p,"device-id",&rtx,4)) return true;
         auto self=static_cast<OmenEarlyXe *>(target);
         self->setProperty("OmenXeNotifyTicks",mach_absolute_time(),64);
@@ -143,7 +143,7 @@ class OmenEarlyXe : public IOService {
         if (ig) ig->release();
         if (!ready || IORegistryEntry::getRegistryRoot()->getProperty("omen-xe-active-v1")==kOSBooleanFalse)
             return true;
-        if (matchesData(p,"class-code",&vga,4)) {
+        if (matchesData(p,"class-code",&vga,4) || matchesData(p,"class-code",&d3d,4)) {
             UInt32 other=0xff0000;
             bool changed=p->setProperty("class-code",&other,4);
             self->setProperty("OmenXeClassChanged",changed);
@@ -185,8 +185,8 @@ public:
         if (pci && pci->getFunctionNumber()==0) {
             OSObject *raw=p->copyProperty("class-code");
             auto cls=OSDynamicCast(OSData,raw);
-            const UInt32 vga=0x030000, other=0xff0000;
-            if (cls && cls->isEqualTo(&vga,sizeof(vga)))
+            const UInt32 vga=0x030000, d3d=0x030200, other=0xff0000;
+            if (cls && (cls->isEqualTo(&vga,sizeof(vga)) || cls->isEqualTo(&d3d,sizeof(d3d))))
                 p->setProperty("class-code", (void *)&other, sizeof(other));
             if (raw) raw->release();
         }

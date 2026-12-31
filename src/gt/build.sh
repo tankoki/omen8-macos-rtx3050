@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 sdk=$(xcrun --show-sdk-path)
-output="../installGT"
+output="./build"
 kext="$output/OmenGT.kext"
 bundle="$kext/Contents"
 mkdir -p "$bundle/MacOS"

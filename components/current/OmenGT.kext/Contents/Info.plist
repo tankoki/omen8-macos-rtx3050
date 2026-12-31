@@ -40,6 +40,21 @@
 			<key>IOProviderClass</key>
 			<string>IOPCIDevice</string>
 		</dict>
+		<key>OmenXeAccelReserve</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.omen.GT</string>
+			<key>IOClass</key>
+			<string>OmenXeReserve</string>
+			<key>IOMatchCategory</key>
+			<string>IOAccelerator</string>
+			<key>IOPCIPrimaryMatch</key>
+			<string>0x25a210de</string>
+			<key>IOProbeScore</key>
+			<integer>900000</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+		</dict>
 		<key>OmenXeFramebufferReserve</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
@@ -49,7 +64,22 @@
 			<key>IOMatchCategory</key>
 			<string>IOFramebuffer</string>
 			<key>IOPCIPrimaryMatch</key>
-			<string>0x252010de</string>
+			<string>0x25a210de</string>
+			<key>IOProbeScore</key>
+			<integer>900000</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+		</dict>
+		<key>OmenXeNVRMReserve</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.omen.GT</string>
+			<key>IOClass</key>
+			<string>OmenXeReserve</string>
+			<key>IOMatchCategory</key>
+			<string>NVRM</string>
+			<key>IOPCIPrimaryMatch</key>
+			<string>0x25a210de</string>
 			<key>IOProbeScore</key>
 			<integer>900000</integer>
 			<key>IOProviderClass</key>
@@ -62,7 +92,7 @@
 			<key>IOClass</key>
 			<string>OmenXeReserve</string>
 			<key>IOPCIPrimaryMatch</key>
-			<string>0x252010de 0x228e10de</string>
+			<string>0x25a210de 0x229110de</string>
 			<key>IOProbeScore</key>
 			<integer>900000</integer>
 			<key>IOProviderClass</key>
